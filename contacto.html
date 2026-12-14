@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plooking - Contacto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F7DE;
+      --purple-main: #A385F7;
+      --purple-wave: #C4B0F9;
+      --purple-border: #B399F8;
+      --magenta: #B82D54;
+      --blue-soft: #C6E1F7;
+      --lime-green: #C5D93D;
+      --text-dark: #141414;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: 'Fredoka', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= HEADER ================= */
+    .header-wrapper {
+      padding: 20px 24px 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 999px;
+      padding: 10px 32px;
+      background-color: rgba(247, 247, 222, 0.92);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-link { display: flex; align-items: center; }
+    .logo-img { height: 48px; width: auto; object-fit: contain; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a {
+      padding: 4px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--magenta); }
+    .nav-links a.active {
+      background-color: var(--blue-soft);
+      font-weight: 600;
+    }
+
+    /* ================= TÍTULO Y ONDA CON TARJETAS ================= */
+    .page-title {
+      font-family: 'Titan One', cursive;
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      color: var(--purple-main);
+      text-align: center;
+      margin: 26px 16px 24px;
+      letter-spacing: 1px;
+    }
+
+    .cards-wave-band {
+      position: relative;
+      padding: 26px 24px 36px;
+      margin-bottom: 32px;
+    }
+
+    .purple-wave-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .contact-cards-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .contact-card {
+      background-color: var(--blue-soft);
+      border-radius: 32px;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(163, 133, 247, 0.25);
+    }
+
+    .contact-card svg {
+      width: 64px;
+      height: 64px;
+    }
+
+    .contact-card span {
+      font-weight: 500;
+      font-size: 1.05rem;
+      word-break: break-word;
+    }
+
+    .contact-card .email-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* ================= FORMULARIO DE CONTACTO ================= */
+    .form-section {
+      position: relative;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 30px;
+    }
+
+    .contact-form {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 1.15rem;
+      font-weight: 500;
+      padding-left: 4px;
+    }
+
+    .form-input {
+      width: 100%;
+      background-color: var(--lime-green);
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 155px;
+      background-color: var(--lime-green);
+      border: 2px solid transparent;
+      border-radius: 28px;
+      padding: 16px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      color: var(--text-dark);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--purple-main);
+    }
+
+    .btn-submit {
+      align-self: center;
+      margin-top: 12px;
+      background-color: var(--purple-main);
+      color: var(--text-dark);
+      font-family: 'Titan One', cursive;
+      font-size: 1.45rem;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 44px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(163, 133, 247, 0.35);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      position: relative;
+      margin-top: 115px;
+      background-color: var(--purple-main);
+      padding: 36px 24px 18px;
+    }
+
+    .footer-star-bg {
+      position: absolute;
+      top: -115px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 250px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 1.05rem;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    .footer-logo-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: -45px;
+    }
+
+    .footer-contact { justify-self: end; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .contact-item:hover { text-decoration: underline; }
+
+    .footer-copy {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      margin-top: 26px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 720px) {
+      .contact-cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+      }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-logo-center { order: -1; margin-top: -65px; }
+      .footer-contact { justify-self: center; }
+      .contact-item { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <div class="header-wrapper">
+    <header class="navbar">
+      <a href="index.html" class="logo-link" aria-label="Inicio Plooking">
+        <img src="img/logo-plooking.png" alt="Logo Plooking" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg style="display:none; height:48px; width:auto;" viewBox="0 0 210 85">
+          <path d="M105 5 L122 32 L154 35 L130 56 L137 83 L105 68 L73 83 L80 56 L56 35 L88 32 Z" fill="#C72C58"/>
+          <text x="105" y="54" text-anchor="middle" font-family="'Titan One', cursive" font-size="25" fill="#C6E1F7" stroke="#C72C58" stroke-width="4" paint-order="stroke">PLOOKING</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="contacto.html" class="active">Contacto</a>
+      </nav>
+    </header>
+  </div>
+
+  <h1 class="page-title">CONTÁCTANOS</h1>
+
+  <!-- ONDA LILA Y 3 TARJETAS CELESTES -->
+  <section class="cards-wave-band">
+    <svg class="purple-wave-bg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <path d="M0,30 C320,120 750,80 1120,25 C1280,2 1380,10 1440,35 L1440,220 C1280,175 950,180 620,210 C320,235 120,220 0,200 Z" fill="#C4B0F9"/>
+    </svg>
+
+    <div class="contact-cards-grid">
+      <!-- Tarjeta WhatsApp -->
+      <a href="https://wa.me/573203696540" target="_blank" rel="noopener" class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B82D54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          <path d="M9.5 9.5c.3 1.5 1.8 3.2 3.5 3.8l1.2-1.1c.3-.3.8-.3 1.1 0l1.4 1.2c.4.3.4.9.1 1.3-.7.8-1.8 1.2-2.9 1-2.6-.5-5.3-3.1-5.9-5.7-.2-1.1.2-2.2 1-2.9.4-.3 1-.3 1.3.1l1.2 1.4c.3.3.3.8 0 1.1l-1.1 1.2z" fill="#B82D54" stroke="none"/>
+        </svg>
+        <span>3203696540</span>
+      </a>
+
+      <!-- Tarjeta Correo -->
+      <a href="mailto:plocking@gmail.com" class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#B82D54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 6-10 7L2 6"/>
+        </svg>
+        <span class="email-label">PLOCKING@GMAIL.COM</span>
+      </a>
+
+      <!-- Tarjeta Teléfono -->
+      <a href="tel:+573203696540" class="contact-card">
+        <svg viewBox="0 0 24 24" fill="#B82D54">
+          <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.07 21 3 13.93 3 5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+        </svg>
+        <span>3203696540</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="form-section">
+    <form class="contact-form" id="cotizacionForm">
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Nùmero de telefono:</label>
+        <input type="tel" id="telefono" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo:</label>
+        <input type="email" id="correo" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="producto">Producto:</label>
+        <input type="text" id="producto" class="form-input" required>
+      </div>
+
+      <div class="form-group">
+        <label for="especificaciones">Especificaciones:</label>
+        <textarea id="especificaciones" class="form-textarea" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">¡ENVIAR!</button>
+    </form>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <svg class="footer-star-bg" viewBox="0 0 280 250">
+      <path d="M148 12 C154 12 175 72 181 76 C187 80 250 85 253 92 C256 99 208 140 206 147 C204 154 221 216 215 221 C209 226 155 192 148 192 C141 192 87 226 81 221 C75 216 92 154 90 147 C88 140 40 99 43 92 C46 85 109 80 115 76 C121 72 142 12 148 12 Z" fill="#A385F7"/>
+    </svg>
+
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>PÁGINAS</h4>
+        <ul class="footer-links">
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-logo-center">
+        <a href="index.html" aria-label="Inicio Plooking">
+          <img src="img/logo-footer.png" alt="Logo Plooking" style="height:105px; width:auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none; height:115px; width:auto;" viewBox="0 0 260 120">
+            <path d="M135 8 L156 44 L198 48 L166 76 L176 114 L135 94 L94 114 L104 76 L72 48 L114 44 Z" fill="#B82D54"/>
+            <text x="130" y="75" text-anchor="middle" font-family="'Titan One', cursive" font-size="33" fill="#C6E1F7" stroke="#B82D54" stroke-width="7" paint-order="stroke">PLOOKING</text>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h4>CONTACTO</h4>
+        <a href="https://wa.me/573203696540" target="_blank" rel="noopener" class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>3203696540</span>
+        </a>
+        <a href="mailto:plocking@gmail.com" class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span style="font-size:0.88rem;">PLOCKING@GMAIL.COM</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer-copy">PLOCKING &copy; 2026 Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- Envío directo de la cotización armada a WhatsApp -->
+  <script>
+    document.getElementById('cotizacionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const telefono = document.getElementById('telefono').value;
+      const correo = document.getElementById('correo').value;
+      const producto = document.getElementById('producto').value;
+      const especificaciones = document.getElementById('especificaciones').value;
+
+      const mensaje = `¡Hola Plooking! Quiero solicitar una cotización:%0A%0A` +
+                      `*Nombre:* ${encodeURIComponent(nombre)}%0A` +
+                      `*Teléfono:* ${encodeURIComponent(telefono)}%0A` +
+                      `*Correo:* ${encodeURIComponent(correo)}%0A` +
+                      `*Producto:* ${encodeURIComponent(producto)}%0A` +
+                      `*Especificaciones:* ${encodeURIComponent(especificaciones)}`;
+
+      window.open(`https://wa.me/573203696540?text=${mensaje}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>

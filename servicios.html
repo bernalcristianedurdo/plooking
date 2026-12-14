@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plooking - Servicios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F7DE;
+      --purple-main: #A385F7;
+      --purple-border: #B399F8;
+      --magenta: #B82D54;
+      --blue-soft: #C6E1F7;
+      --lime-green: #C5D93D;
+      --text-dark: #141414;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: 'Fredoka', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= HEADER ================= */
+    .header-wrapper {
+      padding: 20px 24px 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 999px;
+      padding: 10px 32px;
+      background-color: rgba(247, 247, 222, 0.92);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-link { display: flex; align-items: center; }
+    .logo-img { height: 48px; width: auto; object-fit: contain; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a {
+      padding: 4px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--magenta); }
+    .nav-links a.active {
+      background-color: var(--blue-soft);
+      font-weight: 600;
+    }
+
+    /* ================= SECCIÓN DE SERVICIO BASE ================= */
+    .service-section {
+      width: 100%;
+    }
+
+    .service-title {
+      font-family: 'Titan One', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      color: var(--magenta);
+      text-align: center;
+      padding: 28px 16px 24px;
+      letter-spacing: 1px;
+    }
+
+    /* Tira de 3 imágenes full width */
+    .banner-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+
+    .banner-slot {
+      aspect-ratio: 1 / 1;
+      background-color: #EAE8D5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .banner-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Franja verde lima ¿QUE TE OFRECEMOS? */
+    .offer-bar {
+      background-color: var(--lime-green);
+      color: var(--magenta);
+      font-family: 'Titan One', cursive;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      text-align: center;
+      padding: 12px 16px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Área de contenido con patrones de fondo */
+    .offer-body {
+      position: relative;
+      padding: 36px 24px 90px;
+      overflow: hidden;
+    }
+
+    /* Patrón 1: Rayas verticales (Packaging) */
+    .pattern-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 44px,
+        rgba(220, 215, 210, 0.42) 44px,
+        rgba(220, 215, 210, 0.42) 76px
+      );
+    }
+
+    /* Patrón 2: Lunares grandes (Social Media) */
+    .pattern-dots {
+      background-color: #EAE8DF;
+      background-image:
+        radial-gradient(var(--bg-cream) 28px, transparent 29px),
+        radial-gradient(var(--bg-cream) 28px, transparent 29px);
+      background-size: 150px 150px;
+      background-position: 0 0, 75px 75px;
+    }
+
+    /* Patrón 3: Estrellas dispersas (Merchandising) */
+    .pattern-stars {
+      background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M45 15 L53 33 L73 35 L58 48 L62 68 L45 58 L28 68 L32 48 L17 35 L37 33 Z' fill='%23E3E0D3' fill-opacity='0.65'/%3E%3Cpath d='M135 95 L143 113 L163 115 L148 128 L152 148 L135 138 L118 148 L122 128 L107 115 L127 113 Z' fill='%23E3E0D3' fill-opacity='0.65'/%3E%3C/svg%3E");
+    }
+
+    .offer-container {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .desc-box {
+      background-color: rgba(247, 247, 222, 0.94);
+      border-radius: 30px;
+      padding: 28px 32px;
+      font-size: 1.12rem;
+    }
+
+    .desc-box strong { font-weight: 700; }
+
+    /* Calificación de herramientas */
+    .tools-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tool-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.55rem;
+      color: var(--bg-cream);
+      flex-shrink: 0;
+    }
+
+    .tool-green .tool-badge { background-color: var(--lime-green); }
+    .tool-green .star-svg { fill: var(--lime-green); }
+
+    .tool-purple .tool-badge { background-color: var(--purple-main); }
+    .tool-purple .star-svg { fill: var(--purple-main); }
+
+    .star-svg { width: 32px; height: 32px; }
+
+    /* Columna derecha de mockups y botón ¡VAMOS! */
+    .visual-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .mockup-area {
+      width: 100%;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .mockup-area img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Collage específico de Social Media */
+    .social-collage {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+    }
+
+    .social-card-top {
+      width: 62%;
+      margin-left: auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      background: #fff;
+    }
+
+    .social-card-bottom {
+      width: 58%;
+      margin-top: -65px;
+      margin-right: auto;
+      position: relative;
+      z-index: 2;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+
+    .social-card-top img,
+    .social-card-bottom img {
+      width: 100%;
+      display: block;
+    }
+
+    .cta-right {
+      text-align: right;
+      margin-top: 8px;
+    }
+
+    .cta-right-label {
+      font-weight: 700;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-vamos {
+      display: inline-block;
+      font-family: 'Titan One', cursive;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      padding: 10px 30px;
+      border-radius: 18px;
+      color: var(--text-dark);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-vamos:hover { transform: scale(1.04); }
+    .btn-purple { background-color: var(--purple-main); }
+    .btn-lime { background-color: var(--lime-green); }
+
+    /* Onda crema inferior de cada sección */
+    .bottom-cream-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 75px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      position: relative;
+      margin-top: 110px;
+      background-color: var(--purple-main);
+      padding: 36px 24px 18px;
+    }
+
+    .footer-star-bg {
+      position: absolute;
+      top: -115px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 250px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 1.05rem;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    .footer-logo-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: -45px;
+    }
+
+    .footer-contact { justify-self: end; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .contact-item:hover { text-decoration: underline; }
+
+    .footer-copy {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      margin-top: 26px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 820px) {
+      .banner-trio { grid-template-columns: 1fr; }
+      .banner-slot { aspect-ratio: 16 / 10; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .visual-col { align-items: center; }
+      .cta-right { text-align: center; width: 100%; }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-logo-center { order: -1; margin-top: -65px; }
+      .footer-contact { justify-self: center; }
+      .contact-item { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <div class="header-wrapper">
+    <header class="navbar">
+      <a href="index.html" class="logo-link" aria-label="Inicio Plooking">
+        <img src="img/logo-plooking.png" alt="Logo Plooking" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg style="display:none; height:48px; width:auto;" viewBox="0 0 210 85">
+          <path d="M105 5 L122 32 L154 35 L130 56 L137 83 L105 68 L73 83 L80 56 L56 35 L88 32 Z" fill="#C72C58"/>
+          <text x="105" y="54" text-anchor="middle" font-family="'Titan One', cursive" font-size="25" fill="#C6E1F7" stroke="#C72C58" stroke-width="4" paint-order="stroke">PLOOKING</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html" class="active">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+  </div>
+
+  <!-- ================= 1. SERVICIO: PACKAGING ================= -->
+  <section id="packaging" class="service-section">
+    <h1 class="service-title">PACKAGING</h1>
+
+    <div class="banner-trio">
+      <div class="banner-slot">
+        <img src="img/pack-banner-1.jpg" alt="Stickers Plopii" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/pack-banner-1.jpg</span>
+      </div>
+      <div class="banner-slot">
+        <img src="img/pack-banner-2.jpg" alt="Tarjetas de agradecimiento" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/pack-banner-2.jpg</span>
+      </div>
+      <div class="banner-slot">
+        <img src="img/pack-banner-3.jpg" alt="Stickers redondos" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/pack-banner-3.jpg</span>
+      </div>
+    </div>
+
+    <div class="offer-bar">¿QUE TE OFRECEMOS?</div>
+
+    <div class="offer-body pattern-stripes">
+      <div class="offer-container">
+        <div class="offer-grid">
+          <div>
+            <div class="desc-box">
+              <strong>Diseño de empaques y experiencia de unboxing.</strong> Nos encargamos de la estructura principal (cajas, troqueles y contenedores) y de todos los complementos de papelería interna (stickers, tarjetas de agradecimiento y fidelizacion) para crear un paquete memorable de principio a fin.
+            </div>
+
+            <div class="tools-list tool-green">
+              <div class="tool-row">
+                <div class="tool-badge">Ai</div>
+                <div>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+              <div class="tool-row">
+                <div class="tool-badge">Ps</div>
+                <div>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-col">
+            <div class="mockup-area">
+              <img src="img/pack-mockup.png" alt="Caja Museo de Arte" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <div style="display:none; border:2px dashed #B399F8; border-radius:20px; padding:40px; text-align:center;">Inserta aquí<br><strong>img/pack-mockup.png</strong></div>
+            </div>
+            <div class="cta-right">
+              <div class="cta-right-label">EMPECEMOS A DISEÑAR</div>
+              <a href="https://wa.me/573203696540?text=Hola%20Plooking%2C%20quiero%20cotizar%20un%20dise%C3%B1o%20de%20Packaging" target="_blank" rel="noopener" class="btn-vamos btn-purple">¡VAMOS!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="bottom-cream-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,65 C350,0 680,10 1050,65 C1250,95 1380,85 1440,65 L1440,100 L0,100 Z" fill="#F7F7DE"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= 2. SERVICIO: SOCIAL MEDIA ================= -->
+  <section id="social-media" class="service-section">
+    <h2 class="service-title">SOCIAL MEDIA</h2>
+
+    <div class="banner-trio">
+      <div class="banner-slot">
+        <img src="img/social-banner-1.jpg" alt="Post Social Media 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/social-banner-1.jpg</span>
+      </div>
+      <div class="banner-slot">
+        <img src="img/social-banner-2.png" alt="Post Social Media 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/social-banner-2.jpg</span>
+      </div>
+      <div class="banner-slot">
+        <img src="img/social-banner-3.jpg" alt="Post Social Media 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/social-banner-3.jpg</span>
+      </div>
+    </div>
+
+    <div class="offer-bar">¿QUE TE OFRECEMOS?</div>
+
+    <div class="offer-body pattern-dots">
+      <div class="offer-container">
+        <div class="offer-grid">
+          <div>
+            <div class="desc-box">
+              Creación e identidad gráfica de <strong>contenido audiovisual</strong> e ilustrado para potenciar tu presencia digital. Nos especializamos en la producción gráfica dinámica que conecta de forma directa y auténtica con tu audiencia.
+            </div>
+
+            <div class="tools-list tool-purple">
+              <div class="tool-row">
+                <div class="tool-badge">Ai</div>
+                <div>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+              <div class="tool-row">
+                <div class="tool-badge">Ps</div>
+                <div>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-col">
+            <div class="social-collage">
+              <div class="social-card-top">
+                <img src="img/social-pieza-1.jpg" alt="Pieza gráfica 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding:45px 20px; text-align:center;">img/social-pieza-1.jpg</div>
+              </div>
+              <div class="social-card-bottom">
+                <img src="img/social-pieza-2.jpg" alt="Pieza gráfica 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div style="display:none; padding:45px 20px; text-align:center;">img/social-pieza-2.jpg</div>
+              </div>
+            </div>
+
+            <div class="cta-right">
+              <div class="cta-right-label">EMPECEMOS A DISEÑAR</div>
+              <a href="https://wa.me/573203696540?text=Hola%20Plooking%2C%20quiero%20cotizar%20contenido%20de%20Social%20Media" target="_blank" rel="noopener" class="btn-vamos btn-lime">¡VAMOS!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="bottom-cream-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,65 C350,0 680,10 1050,65 C1250,95 1380,85 1440,65 L1440,100 L0,100 Z" fill="#F7F7DE"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= 3. SERVICIO: MERCHANDISING ================= -->
+  <section id="merchandising" class="service-section">
+    <h2 class="service-title">MERCHANDISING</h2>
+
+    <div class="banner-trio">
+      <div class="banner-slot">
+        <img src="img/merch-banner-1.png" alt="Camiseta Merch 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/merch-banner-1.jpg</span>
+      </div>
+      <div class="banner-slot">
+        <img src="img/merch-banner-2.jpg" alt="Camiseta Merch 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/merch-banner-2.jpg</span>
+      </div>
+      <div class="banner-slot">
+        <img src="img/merch-banner-3.jpg" alt="Camiseta Merch 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span style="display:none;">img/merch-banner-3.jpg</span>
+      </div>
+    </div>
+
+    <div class="offer-bar">¿QUE TE OFRECEMOS?</div>
+
+    <div class="offer-body pattern-stars">
+      <div class="offer-container">
+        <div class="offer-grid">
+          <div>
+            <div class="desc-box">
+              Diseño de <strong>material promocional, kits de marca y productos coleccionables</strong> pensados tanto para empresas como para fandoms, creadores y eventos temáticos. Transformamos conceptos, ilustraciones y universos visuales en objetos físicos de alto valor percibido que los fans y clientes ama atesorar.
+            </div>
+
+            <div class="tools-list tool-green">
+              <div class="tool-row">
+                <div class="tool-badge">Ai</div>
+                <div>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+              <div class="tool-row">
+                <div class="tool-badge">Ps</div>
+                <div>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg class="star-svg" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="visual-col">
+            <div class="mockup-area">
+              <img src="img/merch-mockup.png" alt="Mockup Camisetas Merchandising" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <div style="display:none; border:2px dashed #B399F8; border-radius:20px; padding:40px; text-align:center;">Inserta aquí<br><strong>img/merch-mockup.png</strong></div>
+            </div>
+            <div class="cta-right">
+              <div class="cta-right-label">EMPECEMOS A DISEÑAR</div>
+              <a href="https://wa.me/573203696540?text=Hola%20Plooking%2C%20quiero%20cotizar%20Merchandising" target="_blank" rel="noopener" class="btn-vamos btn-purple">¡VAMOS!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="bottom-cream-wave" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d="M0,65 C350,0 680,10 1050,65 C1250,95 1380,85 1440,65 L1440,100 L0,100 Z" fill="#F7F7DE"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <svg class="footer-star-bg" viewBox="0 0 280 250">
+      <path d="M148 12 C154 12 175 72 181 76 C187 80 250 85 253 92 C256 99 208 140 206 147 C204 154 221 216 215 221 C209 226 155 192 148 192 C141 192 87 226 81 221 C75 216 92 154 90 147 C88 140 40 99 43 92 C46 85 109 80 115 76 C121 72 142 12 148 12 Z" fill="#A385F7"/>
+    </svg>
+
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>PÁGINAS</h4>
+        <ul class="footer-links">
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-logo-center">
+        <a href="index.html" aria-label="Inicio Plooking">
+          <img src="img/logo-footer.png" alt="Logo Plooking" style="height:105px; width:auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none; height:115px; width:auto;" viewBox="0 0 260 120">
+            <path d="M135 8 L156 44 L198 48 L166 76 L176 114 L135 94 L94 114 L104 76 L72 48 L114 44 Z" fill="#B82D54"/>
+            <text x="130" y="75" text-anchor="middle" font-family="'Titan One', cursive" font-size="33" fill="#C6E1F7" stroke="#B82D54" stroke-width="7" paint-order="stroke">PLOOKING</text>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h4>CONTACTO</h4>
+        <a href="https://wa.me/573203696540" target="_blank" rel="noopener" class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>3203696540</span>
+        </a>
+        <a href="mailto:plocking@gmail.com" class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span style="font-size:0.88rem;">PLOCKING@GMAIL.COM</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer-copy">PLOCKING &copy; 2026 Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

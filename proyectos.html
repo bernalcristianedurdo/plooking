@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plooking - Proyectos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F7DE;
+      --purple-main: #A385F7;
+      --purple-border: #B399F8;
+      --magenta: #B82D54;
+      --blue-soft: #C6E1F7;
+      --blue-muted: #B6CEDE;
+      --blue-dark: #4283AE;
+      --lime-green: #C5D93D;
+      --text-dark: #141414;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: 'Fredoka', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= HEADER ================= */
+    .header-wrapper {
+      padding: 20px 24px 10px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 999px;
+      padding: 10px 32px;
+      background-color: rgba(247, 247, 222, 0.92);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-link { display: flex; align-items: center; }
+    .logo-img { height: 48px; width: auto; object-fit: contain; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a {
+      padding: 4px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--magenta); }
+    .nav-links a.active {
+      background-color: var(--blue-soft);
+      font-weight: 600;
+    }
+
+    .page-title {
+      font-family: 'Titan One', cursive;
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      color: var(--magenta);
+      text-align: center;
+      padding: 26px 16px 20px;
+      letter-spacing: 1px;
+    }
+
+    /* ================= CINTAS ONDULADAS CON TEXTO CURVO ================= */
+    .ribbon-wrapper {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+      z-index: 4;
+      margin-bottom: -28px;
+    }
+
+    .ribbon-svg {
+      width: 100%;
+      height: 76px;
+      display: block;
+    }
+
+    .ribbon-text {
+      font-family: 'Titan One', cursive;
+      font-size: 27px;
+      letter-spacing: 2px;
+    }
+
+    /* ================= PROYECTO 1: AURAMÍA ================= */
+    .proj-hero-photo {
+      width: 100%;
+      max-height: 460px;
+      background-color: #C9DCE8;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .proj-hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .auramia-info {
+      background-color: var(--blue-muted);
+      padding: 28px 24px 65px;
+      position: relative;
+    }
+
+    .proj-container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .auramia-info p {
+      font-size: 1.08rem;
+      margin-bottom: 18px;
+    }
+
+    .prog-label {
+      font-family: 'Titan One', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .prog-icons {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .prog-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.75rem;
+    }
+
+    .auramia-floating-card {
+      justify-self: end;
+      max-width: 240px;
+      transform: rotate(-4deg) translateY(25px);
+      border-radius: 10px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .auramia-floating-card img { width: 100%; display: block; }
+
+    /* ================= PROYECTO 2: PLOPII ================= */
+    .plopii-section {
+      background-color: #EFECE6;
+      padding: 55px 24px 42px;
+    }
+
+    .plopii-mockup {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .plopii-mockup img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .plopii-title {
+      font-family: 'Titan One', cursive;
+      font-size: clamp(1.65rem, 3.5vw, 2.3rem);
+      color: var(--purple-main);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .plopii-desc {
+      font-size: 1.06rem;
+    }
+
+    .prog-right {
+      text-align: center;
+      justify-self: end;
+    }
+
+    /* ================= PROYECTO 3: PRENDA TEXTIL ================= */
+    .textil-info {
+      background-color: var(--magenta);
+      padding: 32px 24px 44px;
+      color: #FFFFFF;
+    }
+
+    .textil-title {
+      font-family: 'Titan One', cursive;
+      font-size: clamp(1.65rem, 3.5vw, 2.3rem);
+      color: var(--lime-green);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .textil-desc {
+      font-size: 1.06rem;
+      color: #FFFFFF;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      position: relative;
+      margin-top: 120px;
+      background-color: var(--purple-main);
+      padding: 36px 24px 18px;
+    }
+
+    .footer-star-bg {
+      position: absolute;
+      top: -115px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 250px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-col h4 {
+      font-weight: 700;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 1.05rem;
+    }
+
+    .footer-links a:hover { text-decoration: underline; }
+
+    .footer-logo-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: -45px;
+    }
+
+    .footer-contact { justify-self: end; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .contact-item:hover { text-decoration: underline; }
+
+    .footer-copy {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      margin-top: 26px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 780px) {
+      .proj-container { grid-template-columns: 1fr; }
+      .auramia-floating-card { justify-self: center; transform: rotate(-3deg); }
+      .prog-right { justify-self: start; text-align: left; }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-logo-center { order: -1; margin-top: -65px; }
+      .footer-contact { justify-self: center; }
+      .contact-item { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <div class="header-wrapper">
+    <header class="navbar">
+      <a href="index.html" class="logo-link" aria-label="Inicio Plooking">
+        <img src="img/logo-plooking.png" alt="Logo Plooking" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <svg style="display:none; height:48px; width:auto;" viewBox="0 0 210 85">
+          <path d="M105 5 L122 32 L154 35 L130 56 L137 83 L105 68 L73 83 L80 56 L56 35 L88 32 Z" fill="#C72C58"/>
+          <text x="105" y="54" text-anchor="middle" font-family="'Titan One', cursive" font-size="25" fill="#C6E1F7" stroke="#C72C58" stroke-width="4" paint-order="stroke">PLOOKING</text>
+        </svg>
+      </a>
+
+      <nav class="nav-links">
+        <a href="nosotros.html">Nosotros</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html" class="active">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+  </div>
+
+  <h1 class="page-title">PROYECTOS</h1>
+
+  <!-- ================= PROYECTO 1: PASTELERÍA AURAMÍA ================= -->
+  <section>
+    <div class="ribbon-wrapper">
+      <svg class="ribbon-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path id="curve-auramia" d="M-40,55 Q200,15 440,50 T920,45 T1480,50" fill="none" stroke="#B6CEDE" stroke-width="44"/>
+        <text class="ribbon-text" fill="#F7F7DE" dy="9">
+          <textPath href="#curve-auramia" startOffset="0%">PASTELERIA AURAMIA  PASTELERIA AURAMIA  PASTELERIA AURAMIA  PASTELERIA AURAMIA</textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="proj-hero-photo">
+      <img src="img/proyecto-auramia-banner.png" alt="Papelería Pastelería Auramía" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div style="display:none; padding:90px 20px; text-align:center;">Inserta aquí <strong>img/proyecto-auramia-banner.jpg</strong></div>
+    </div>
+
+    <div class="auramia-info">
+      <div class="proj-container">
+        <div>
+          <p>Auramía nos confió el diseño de sus tarjetas de presentación y agradecimiento. Alineándonos con su identidad visual, creamos elementos de papelería que elevan la experiencia de entrega de sus productos y conectan de forma cercana con sus clientes.</p>
+          <span class="prog-label" style="color:#FFFFFF;">PROGRAMA</span>
+          <div class="prog-icons">
+            <div class="prog-badge" style="background-color:#4283AE; color:#B6CEDE;">Ai</div>
+          </div>
+        </div>
+
+        <div class="auramia-floating-card">
+          <img src="img/proyecto-auramia-flotante.png" alt="Tarjeta Auramía" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div style="display:none; padding:30px; text-align:center; color:#4283AE;">img/proyecto-auramia-flotante.png</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROYECTO 2: PLOPII AMIGURUMIS ================= -->
+  <section>
+    <div class="ribbon-wrapper" style="margin-top:-24px;">
+      <svg class="ribbon-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M-40,50 Q220,10 480,50 T1000,45 T1480,50" fill="none" stroke="#A385F7" stroke-width="48"/>
+        <path id="curve-plopii" d="M-40,50 Q220,10 480,50 T1000,45 T1480,50" fill="none" stroke="#F7F7DE" stroke-width="42"/>
+        <text class="ribbon-text" fill="#B82D54" dy="9">
+          <textPath href="#curve-plopii" startOffset="0%">PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII  PLOPII</textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="plopii-section">
+      <div class="plopii-mockup">
+        <img src="img/proyecto-plopii-cajas.png" alt="Cajas Packaging Amigurumis" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div style="display:none; border:2px dashed #A385F7; border-radius:24px; padding:60px 20px;">Inserta aquí <strong>img/proyecto-plopii-cajas.png</strong></div>
+      </div>
+
+      <div class="proj-container">
+        <div>
+          <h2 class="plopii-title">PACKAGING PARA<br>AMIGURUMIS DE MASCOTAS</h2>
+          <p class="plopii-desc">Diseñamos un empaque estructural y temático para muñecos tejidos inspirados en mascotas. El proceso de ilustración vectorial, trazado de líneas de troquel y armado técnico del archivo para impresión se desarrolló en Adobe Illustrator.</p>
+        </div>
+
+        <div class="prog-right">
+          <span class="prog-label" style="color:#B82D54;">PROGRAMA</span>
+          <div class="prog-icons" style="justify-content:center;">
+            <div class="prog-badge" style="background-color:#B82D54; color:#FFFFFF;">Ai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROYECTO 3: PRENDA TEXTIL ================= -->
+  <section>
+    <div class="ribbon-wrapper" style="margin-top:-24px;">
+      <svg class="ribbon-svg" viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path id="curve-personalizado" d="M-40,45 Q220,10 480,50 T1000,45 T1480,50" fill="none" stroke="#B82D54" stroke-width="44"/>
+        <text class="ribbon-text" fill="#C5D93D" dy="9">
+          <textPath href="#curve-personalizado" startOffset="0%">PERSONALIZADO  PERSONALIZADO  PERSONALIZADO  PERSONALIZADO  PERSONALIZADO</textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="proj-hero-photo">
+      <img src="img/proyecto-camiseta-banner.png" alt="Diseño Gráfico Prenda Textil" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <div style="display:none; padding:90px 20px; text-align:center;">Inserta aquí <strong>img/proyecto-camiseta-banner.jpg</strong></div>
+    </div>
+
+    <div class="textil-info">
+      <div class="proj-container">
+        <div>
+          <h2 class="textil-title">DISEÑO DE GRÁFICO PARA<br>PRENDA TEXTIL</h2>
+          <p class="textil-desc">Trabajamos en conjunto con el cliente analizando sus referentes de estilo para llevar su idea inicial a un diseño de estampado final, equilibrando composición visual y factibilidad técnica de impresión.</p>
+        </div>
+
+        <div class="prog-right">
+          <span class="prog-label" style="color:#C5D93D;">PROGRAMA</span>
+          <div class="prog-icons" style="justify-content:center;">
+            <div class="prog-badge" style="background-color:#C5D93D; color:#B82D54;">Ai</div>
+            <div class="prog-badge" style="background-color:#C5D93D; color:#B82D54;">Ps</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <svg class="footer-star-bg" viewBox="0 0 280 250">
+      <path d="M148 12 C154 12 175 72 181 76 C187 80 250 85 253 92 C256 99 208 140 206 147 C204 154 221 216 215 221 C209 226 155 192 148 192 C141 192 87 226 81 221 C75 216 92 154 90 147 C88 140 40 99 43 92 C46 85 109 80 115 76 C121 72 142 12 148 12 Z" fill="#A385F7"/>
+    </svg>
+
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>PÁGINAS</h4>
+        <ul class="footer-links">
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-logo-center">
+        <a href="index.html" aria-label="Inicio Plooking">
+          <img src="img/logo-footer.png" alt="Logo Plooking" style="height:105px; width:auto;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg style="display:none; height:115px; width:auto;" viewBox="0 0 260 120">
+            <path d="M135 8 L156 44 L198 48 L166 76 L176 114 L135 94 L94 114 L104 76 L72 48 L114 44 Z" fill="#B82D54"/>
+            <text x="130" y="75" text-anchor="middle" font-family="'Titan One', cursive" font-size="33" fill="#C6E1F7" stroke="#B82D54" stroke-width="7" paint-order="stroke">PLOOKING</text>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h4>CONTACTO</h4>
+        <a href="https://wa.me/573203696540" target="_blank" rel="noopener" class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>3203696540</span>
+        </a>
+        <a href="mailto:plocking@gmail.com" class="contact-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span style="font-size:0.88rem;">PLOCKING@GMAIL.COM</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer-copy">PLOCKING &copy; 2026 Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

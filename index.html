@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plooking — Ploopii | Estudio Creativo de Empaques</title>
+
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts seleccionadas para igualar el estilo exacto de la referencia:
+       - Fraunces (900): Tipografía retro/groovy curva y gruesa para "Ploopii"
+       - Titan One: Tipografía ultra gruesa para "¡COTIZA YA!", "NOSOTROS" y "¡HOLAS!"
+       - Plus Jakarta Sans: Tipografía limpia y moderna para menú y párrafos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Titan+One&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#F5F3D7',        /* Fondo general suave */
+            ondaAmarilla: '#F4EBBE', /* Ondas orgánicas de fondo */
+            magentaPloo: '#D81B8A',  /* Color vibrante de Ploopii */
+            lilaBoton: '#A389F4',    /* Color píldora ¡COTIZA YA! */
+            lilaFooter: '#A385F7',   /* Color lila vibrante del Footer y su estrella */
+            lilaBorde: '#C5B4E3',    /* Borde fino del menú superior */
+            verdeLima: '#C5D93D',    /* Franja de la sección Servicios */
+            vinoProyecto: '#B82D54', /* Onda orgánica de la sección Proyectos */
+            celesteBorde: '#8EC5E8', /* Borde suave de la tarjeta destacada */
+            textoOscuro: '#1A1A1A',  /* Negro/gris muy oscuro */
+          },
+          fontFamily: {
+            groovy: ['"Fraunces"', 'serif'],
+            display: ['"Titan One"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'pildora': '0 6px 0px rgba(26, 26, 26, 0.12)',
+            'pildora-hover': '0 10px 20px rgba(163, 137, 244, 0.45)',
+            'caja-3d': '0 22px 38px -10px rgba(26, 26, 26, 0.22)',
+            'tarjeta': '0 12px 24px -6px rgba(26, 26, 26, 0.14)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados para detalles visuales exactos */
+    body {
+      background-color: #F5F3D7;
+      color: #1A1A1A;
+      overflow-x: hidden;
+    }
+
+    /* Estilo del título gigante "Plo" y "pii" */
+    .titulo-ploopii {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      color: #D81B8A;
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      user-select: none;
+    }
+
+    /* Animación flotante sutil para la imagen central del producto */
+    @keyframes flotarSuave {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+    .producto-flotante {
+      animation: flotarSuave 4.5s ease-in-out infinite;
+    }
+
+    /* Contenedor temporal de ayuda visual cuando aún no pones tu imagen PNG */
+    .placeholder-caja {
+      background: linear-gradient(145deg, #f3d2d2 0%, #e5baba 100%);
+      border: 3px dashed #D81B8A;
+    }
+
+    /* Patrón de estrellas lilas suaves dentro de las tarjetas de Servicios */
+    .fondo-estrellas-lilas {
+      background-color: #F5F3D7;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 8 L36 22 L51 24 L40 34 L43 49 L30 42 L17 49 L20 34 L9 24 L24 22 Z' fill='%23D9D0F5' opacity='0.85'/%3E%3Cpath d='M90 62 L95 74 L108 76 L98 85 L101 98 L90 91 L79 98 L82 85 L72 76 L85 74 Z' fill='%23D9D0F5' opacity='0.85'/%3E%3C/svg%3E");
+      background-size: 115px 115px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased relative min-h-screen flex flex-col justify-between selection:bg-magentaPloo selection:text-white">
+
+  <!-- =====================================================================
+       ONDAS ORGÁNICAS DECORATIVAS DEL FONDO (SVG Responsivo)
+       Replican las curvas amarillo pastel (#F4EBBE) detrás del Hero y Nosotros
+       ===================================================================== -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <!-- Onda superior diagonal detrás de Ploopii -->
+    <svg class="w-full h-[520px] md:h-[640px] object-cover" viewBox="0 0 1440 700" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-80 120C180 80 390 220 690 260C990 300 1230 160 1520 40V430C1250 470 1010 350 710 330C410 310 170 430 -80 560V120Z" fill="#F4EBBE" />
+    </svg>
+  </div>
+
+  <!-- =====================================================================
+       1. BARRA DE NAVEGACIÓN SUPERIOR (NAVBAR TIPO PÍLDORA)
+       ===================================================================== -->
+  <header class="relative z-30 w-full px-4 sm:px-8 pt-5 sm:pt-7">
+    <nav aria-label="Navegación principal" class="max-w-5xl mx-auto rounded-[50px] border-[1.5px] border-lilaBorde bg-crema/85 backdrop-blur-sm px-5 sm:px-9 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 transition-all">
+      
+      <!-- ESPACIO PARA TU LOGO (Izquierda) -->
+      <!-- INSTRUCCIÓN: Reemplaza la ruta src="img/logo-plooking.png" por la ubicación de tu archivo de logo -->
+      <a href="index.html" class="flex items-center group focus:outline-none" title="Ir al inicio - Plooking">
+        <img 
+          src="img/logo-plooking.png" 
+          alt="Logo Plooking" 
+          class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          onerror="this.style.display='none'; document.getElementById('logo-temporal').style.display='flex';"
+        />
+
+        <!-- Logo temporal automático (Se oculta automáticamente en cuanto cargues tu imagen logo-plooking.png) -->
+        <div id="logo-temporal" style="display: none;" class="items-center gap-1 select-none relative">
+          <div class="relative flex items-center justify-center">
+            <!-- Estrella rosa decorativa -->
+            <svg class="w-11 h-11 text-magentaPloo drop-shadow-sm transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 64 64" fill="currentColor">
+              <path d="M32 4L39.8 21.5L58.8 23.6L44.5 36.4L48.6 55.1L32 45.4L15.4 55.1L19.5 36.4L5.2 23.6L24.2 21.5L32 4Z" stroke="#D81B8A" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <span class="absolute font-display text-[11px] tracking-wider text-white bg-magentaPloo px-1.5 py-0.5 rounded-full border border-white shadow-xs">
+              PLOOKING
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- ENLACES DE NAVEGACIÓN (Derecha) -->
+      <!-- INSTRUCCIÓN: Cambia los href="" hacia tus otras páginas (.html), formularios o enlaces externos -->
+      <ul class="flex items-center gap-4 sm:gap-7 md:gap-9 text-[13px] sm:text-[15px] font-bold text-textoOscuro">
+        <li>
+          <a href="#nosotros" class="hover:text-magentaPloo transition-colors py-1">
+            Nosotros
+          </a>
+        </li>
+        <li>
+          <!-- Enlace listo para tu página de Servicios (ej. servicios.html) -->
+          <a href="servicios.html" class="hover:text-magentaPloo transition-colors py-1">
+            Servicios
+          </a>
+        </li>
+        <li>
+          <!-- Enlace listo para tu página de Proyectos (ej. proyectos.html) -->
+          <a href="proyectos.html" class="hover:text-magentaPloo transition-colors py-1">
+            Proyectos
+          </a>
+        </li>
+        <li>
+          <!-- Enlace listo para tu página de Contacto, Formulario o Correo (ej. contacto.html o mailto:hola@plooking.com) -->
+          <a href="contacto.html" class="hover:text-magentaPloo transition-colors py-1">
+            Contacto
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL
+       ===================================================================== -->
+  <main class="relative z-10 flex-grow">
+
+    <!-- ===================================================================
+         2. HERO SECTION (TÍTULO GIGANTE PLOOPII + PRODUCTO CENTRAL + CTA)
+         =================================================================== -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16 text-center">
+      
+      <!-- Bloque Visual Central: "Plo" + [Imagen del Producto] + "pii" -->
+      <div class="relative flex items-center justify-center my-2 sm:my-4">
+        
+        <!-- Texto izquierdo: Plo -->
+        <span class="titulo-ploopii text-[4.5rem] sm:text-[7.5rem] md:text-[9.5rem] lg:text-[11rem] z-10 -mr-2 sm:-mr-4">
+          Plo
+        </span>
+
+        <!-- CONTENEDOR DE LA IMAGEN DEL PRODUCTO CENTRAL (Efecto 3D / Flotante) -->
+        <!-- INSTRUCCIÓN: Guarda tu imagen PNG sin fondo en "img/producto-principal.png" o cambia la ruta en src="" -->
+        <div class="relative z-20 mx-1 sm:mx-2 flex items-center justify-center">
+          <img 
+            src="img/producto-principal.png" 
+            alt="Caja de colección personalizada Ploopii" 
+            class="producto-flotante w-36 sm:w-52 md:w-64 lg:w-72 h-auto object-contain drop-shadow-2xl select-none"
+            onerror="this.style.display='none'; document.getElementById('placeholder-producto').style.display='flex';"
+          />
+
+          <!-- Placeholder visual elegante (Se oculta automáticamente cuando pongas tu propia imagen) -->
+          <div id="placeholder-producto" style="display: none;" class="producto-flotante placeholder-caja w-36 h-48 sm:w-48 sm:h-64 md:w-56 md:h-72 rounded-2xl shadow-caja-3d flex-col items-center justify-center p-4 text-center">
+            <div class="w-10 h-10 rounded-full bg-white/80 flex items-center justify-center mb-2 text-magentaPloo font-bold text-lg">
+              📦
+            </div>
+            <p class="font-display text-xs sm:text-sm text-textoOscuro uppercase tracking-wide">
+              Tu Producto Aquí
+            </p>
+            <p class="text-[11px] sm:text-xs font-semibold text-textoOscuro/75 mt-1 leading-tight">
+              Reemplaza <code class="bg-white/70 px-1 rounded">img/producto-principal.png</code> (PNG sin fondo)
+            </p>
+          </div>
+        </div>
+
+        <!-- Texto derecho: pii -->
+        <span class="titulo-ploopii text-[4.5rem] sm:text-[7.5rem] md:text-[9.5rem] lg:text-[11rem] z-10 -ml-2 sm:-ml-4">
+          pii
+        </span>
+      </div>
+
+      <!-- Subtítulo centrado debajo del producto -->
+      <p class="mt-4 sm:mt-6 text-base sm:text-xl md:text-[22px] font-bold text-textoOscuro tracking-tight max-w-xl mx-auto">
+        Dales a tus productos el empaque que se merecen.
+      </p>
+
+      <!-- BOTÓN PRINCIPAL TIPO PÍLDORA LILA: ¡COTIZA YA! -->
+      <div class="mt-5 sm:mt-7 flex justify-center">
+        <a 
+          href="https://wa.me/573203696540?text=¡Hola%20Plooking!%20Me%20encantaría%20cotizar%20un%20empaque%20personalizado." 
+          target="_blank" 
+          rel="noopener noreferrer"
+          class="w-full max-w-[340px] sm:max-w-[540px] md:max-w-[620px] bg-lilaBoton hover:bg-[#9374f2] active:scale-[0.98] text-textoOscuro font-display text-2xl sm:text-3xl md:text-4xl tracking-wide uppercase py-3.5 sm:py-4 px-8 rounded-full shadow-pildora hover:shadow-pildora-hover transition-all duration-200 inline-flex items-center justify-center"
+        >
+          ¡COTIZA YA!
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================
+         3. SECCIÓN NOSOTROS (#nosotros)
+         =================================================================== -->
+    <section id="nosotros" class="relative pt-8 sm:pt-14 pb-20 sm:pb-28 overflow-hidden">
+      
+      <!-- Onda orgánica amarilla pastel en la esquina inferior izquierda -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-0" aria-hidden="true">
+        <svg class="w-full h-[340px] sm:h-[420px] object-cover" viewBox="0 0 1440 450" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-50 40C240 60 460 190 670 310C850 410 1120 430 1490 360V460H-50V40Z" fill="#F4EBBE" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8">
+        
+        <!-- Título centrado en mayúsculas gruesas -->
+        <h2 class="font-display text-3xl sm:text-4xl md:text-[42px] text-center text-textoOscuro uppercase tracking-wide mb-10 sm:mb-14">
+          NOSOTROS
+        </h2>
+
+        <!-- Diseño de 2 columnas en escritorio / apilado en móvil -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
+          
+          <!-- COLUMNA IZQUIERDA: Recuadro blanco puro con esquinas muy redondeadas -->
+          <div class="md:col-span-6 flex justify-center">
+            <div class="w-full max-w-[380px] aspect-[4/3] bg-white rounded-[28px] shadow-sm overflow-hidden relative flex items-center justify-center group">
+              <img 
+                src="img/nosotros.jpg" 
+                alt="Equipo y estudio creativo Plooking" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('placeholder-nosotros').style.display='flex';"
+              />
+
+              <!-- Mensaje discreto mientras agregas tu foto -->
+              <div id="placeholder-nosotros" style="display: none;" class="w-full h-full flex-col items-center justify-center p-6 text-center border-2 border-dashed border-lilaBorde/60 rounded-[28px]">
+                <span class="text-2xl mb-2">🖼️</span>
+                <p class="text-xs sm:text-sm font-bold text-textoOscuro/60">
+                  Espacio para tu imagen<br/>
+                  <code class="text-[11px] bg-crema px-2 py-0.5 rounded mt-1 inline-block text-textoOscuro">img/nosotros.jpg</code>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: Título ¡HOLAS! + 2 Párrafos exactos -->
+          <div class="md:col-span-6 text-left">
+            <h3 class="font-display text-3xl sm:text-4xl text-textoOscuro uppercase tracking-wide mb-4">
+              ¡HOLAS!
+            </h3>
+            
+            <div class="space-y-4 text-[15px] sm:text-[16.5px] leading-[1.55] text-textoOscuro font-medium">
+              <p>
+                Somos un <strong class="font-extrabold text-black">estudio creativo</strong> enfocado en desarrollar cajas de colección, piezas de papelería, merchandising y contenido visual para marcas y creadores.
+              </p>
+              <p>
+                Trabajamos mano a mano contigo para que cada detalle de tu producto no solo resalte a primera vista, sino que transmita la esencia de tu negocio y enamore a tus clientes.
+              </p>
+            </div>
+
+            <!-- Botones secundarios directos -->
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a 
+                href="proyectos.html" 
+                class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full border-2 border-textoOscuro text-textoOscuro hover:bg-textoOscuro hover:text-crema transition-colors"
+              >
+                Ver Proyectos
+                <span aria-hidden="true">→</span>
+              </a>
+              <a 
+                href="mailto:plocking@gmail.com?subject=Consulta%20de%20diseño%20y%20empaques" 
+                class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-2.5 rounded-full bg-white/80 hover:bg-white text-textoOscuro border border-lilaBorde transition-colors"
+              >
+                Escribir Correo
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SECCIÓN SERVICIOS (FRANJA VERDE LIMA + 3 TARJETAS CON ESTRELLAS)
+         =================================================================== -->
+    <section id="servicios" class="relative pt-6 sm:pt-10 pb-8">
+      
+      <!-- Título centrado sobre el fondo crema -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 mb-7 sm:mb-10">
+        <h2 class="font-display text-3xl sm:text-4xl md:text-[42px] text-center text-textoOscuro uppercase tracking-wide">
+          SERVICIOS
+        </h2>
+      </div>
+
+      <!-- Franja horizontal verde lima (#C5D93D) de ancho completo -->
+      <div class="w-full bg-verdeLima py-10 sm:py-14 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-8 md:gap-10">
+          
+          <!-- TARJETA 1: Packaging -->
+          <a href="servicios.html#packaging" class="group flex flex-col items-center focus:outline-none">
+            <div class="w-full max-w-[270px] aspect-[3/4] fondo-estrellas-lilas rounded-[28px] shadow-tarjeta overflow-hidden p-4 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-2">
+              <img 
+                src="img/servicio-packaging.png" 
+                alt="Servicio de Packaging y Cajas de Colección" 
+                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('placeholder-serv-1').style.display='flex';"
+              />
+              <div id="placeholder-serv-1" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-4 border-2 border-dashed border-lilaBorde rounded-[22px] bg-white/50">
+                <span class="text-3xl mb-2">🎁</span>
+                <p class="text-xs font-bold text-textoOscuro/70">
+                  Imagen Packaging<br/>
+                  <code class="text-[10px] bg-white px-1.5 py-0.5 rounded mt-1 inline-block">img/servicio-packaging.png</code>
+                </p>
+              </div>
+            </div>
+            <span class="mt-3.5 text-base sm:text-lg font-extrabold text-textoOscuro group-hover:text-magentaPloo transition-colors">
+              Packaging
+            </span>
+          </a>
+
+          <!-- TARJETA 2: Social media -->
+          <a href="servicios.html#social-media" class="group flex flex-col items-center focus:outline-none">
+            <div class="w-full max-w-[270px] aspect-[3/4] fondo-estrellas-lilas rounded-[28px] shadow-tarjeta overflow-hidden p-4 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-2">
+              <img 
+                src="img/servicio-social.png" 
+                alt="Servicio de Social Media y Contenido Visual" 
+                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('placeholder-serv-2').style.display='flex';"
+              />
+              <div id="placeholder-serv-2" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-4 border-2 border-dashed border-lilaBorde rounded-[22px] bg-white/50">
+                <span class="text-3xl mb-2">📱</span>
+                <p class="text-xs font-bold text-textoOscuro/70">
+                  Imagen Social Media<br/>
+                  <code class="text-[10px] bg-white px-1.5 py-0.5 rounded mt-1 inline-block">img/servicio-social.png</code>
+                </p>
+              </div>
+            </div>
+            <span class="mt-3.5 text-base sm:text-lg font-extrabold text-textoOscuro group-hover:text-magentaPloo transition-colors">
+              Social media
+            </span>
+          </a>
+
+          <!-- TARJETA 3: Merchandising -->
+          <a href="servicios.html#merchandising" class="group flex flex-col items-center focus:outline-none">
+            <div class="w-full max-w-[270px] aspect-[3/4] fondo-estrellas-lilas rounded-[28px] shadow-tarjeta overflow-hidden p-4 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-2">
+              <img 
+                src="img/servicio-merch.png" 
+                alt="Servicio de Merchandising Personalizado" 
+                class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('placeholder-serv-3').style.display='flex';"
+              />
+              <div id="placeholder-serv-3" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-4 border-2 border-dashed border-lilaBorde rounded-[22px] bg-white/50">
+                <span class="text-3xl mb-2">👕</span>
+                <p class="text-xs font-bold text-textoOscuro/70">
+                  Imagen Merchandising<br/>
+                  <code class="text-[10px] bg-white px-1.5 py-0.5 rounded mt-1 inline-block">img/servicio-merch.png</code>
+                </p>
+              </div>
+            </div>
+            <span class="mt-3.5 text-base sm:text-lg font-extrabold text-textoOscuro group-hover:text-magentaPloo transition-colors">
+              Merchandising
+            </span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. SECCIÓN PROYECTOS (GRAN ONDA COLOR VINO + 4 TARJETAS DE PORTAFOLIO)
+         =================================================================== -->
+    <section id="proyectos" class="relative pt-10 sm:pt-16 pb-28 sm:pb-36 overflow-hidden">
+      
+      <!-- Onda orgánica color vino/frambuesa (#B82D54) que cruza detrás de las 4 tarjetas -->
+      <div class="pointer-events-none absolute inset-x-0 top-24 sm:top-28 bottom-12 z-0" aria-hidden="true">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-80 280C220 310 510 170 860 80C1140 10 1350 30 1520 70V760C1240 690 980 510 660 550C350 590 140 660 -80 530V280Z" fill="#B82D54" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8">
+        
+        <!-- Título centrado -->
+        <h2 class="font-display text-3xl sm:text-4xl md:text-[42px] text-center text-textoOscuro uppercase tracking-wide mb-9 sm:mb-12">
+          PROYECTOS
+        </h2>
+
+        <!-- 1) TARJETA ANCHA SUPERIOR DESTACADA (Borde celeste suave) -->
+        <a href="proyectos.html" class="block group mb-6 sm:mb-8 focus:outline-none">
+          <div class="w-full bg-[#F5F2EB] border-[2px] border-celesteBorde rounded-[28px] shadow-tarjeta overflow-hidden p-4 sm:p-7 flex items-center justify-center aspect-[16/9] sm:aspect-[21/10] transition-transform duration-300 group-hover:-translate-y-1.5">
+            <img 
+              src="img/proyecto-1.png" 
+              alt="Proyecto destacado de empaques personalizados" 
+              class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+              onerror="this.style.display='none'; document.getElementById('placeholder-proy-1').style.display='flex';"
+            />
+            <div id="placeholder-proy-1" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 border-2 border-dashed border-celesteBorde rounded-[20px]">
+              <span class="text-3xl mb-2">✨</span>
+              <p class="text-xs sm:text-sm font-bold text-textoOscuro/70">
+                Proyecto Destacado Superior (Horizontal)<br/>
+                <code class="text-[11px] bg-white px-2 py-0.5 rounded mt-1 inline-block">img/proyecto-1.png</code>
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2) DOS TARJETAS CUADRADAS/RECTANGULARES EN EL MEDIO (Lado a lado) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
+          
+          <!-- Tarjeta media izquierda -->
+          <a href="proyectos.html" class="block group focus:outline-none">
+            <div class="w-full aspect-square bg-[#B8D4E3] rounded-[28px] shadow-tarjeta overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1.5">
+              <img 
+                src="img/proyecto-2.png" 
+                alt="Proyecto de papelería y tarjetas" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('placeholder-proy-2').style.display='flex';"
+              />
+              <div id="placeholder-proy-2" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 border-2 border-dashed border-white/70 rounded-[28px]">
+                <span class="text-2xl mb-2">🃏</span>
+                <p class="text-xs font-bold text-textoOscuro/75">
+                  Proyecto Medio Izquierda<br/>
+                  <code class="text-[11px] bg-white/80 px-2 py-0.5 rounded mt-1 inline-block">img/proyecto-2.jpg</code>
+                </p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Tarjeta media derecha -->
+          <a href="proyectos.html" class="block group focus:outline-none">
+            <div class="w-full aspect-square bg-[#B8D4E3] rounded-[28px] shadow-tarjeta overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1.5">
+              <img 
+                src="img/proyecto-3.png" 
+                alt="Proyecto de empaques y stickers" 
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                onerror="this.style.display='none'; document.getElementById('placeholder-proy-3').style.display='flex';"
+              />
+              <div id="placeholder-proy-3" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 border-2 border-dashed border-white/70 rounded-[28px]">
+                <span class="text-2xl mb-2">🏷️</span>
+                <p class="text-xs font-bold text-textoOscuro/75">
+                  Proyecto Medio Derecha<br/>
+                  <code class="text-[11px] bg-white/80 px-2 py-0.5 rounded mt-1 inline-block">img/proyecto-3.jpg</code>
+                </p>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- 3) TARJETA ANCHA INFERIOR (Camiseta / Merchandising) -->
+        <a href="proyectos.html" class="block group focus:outline-none">
+          <div class="w-full bg-white rounded-[28px] shadow-tarjeta overflow-hidden flex items-center justify-center aspect-[16/9] sm:aspect-[21/10] transition-transform duration-300 group-hover:-translate-y-1.5">
+            <img 
+              src="img/proyecto-4.png" 
+              alt="Proyecto de merchandising y camisetas personalizadas" 
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.style.display='none'; document.getElementById('placeholder-proy-4').style.display='flex';"
+            />
+            <div id="placeholder-proy-4" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center p-6 border-2 border-dashed border-lilaBorde rounded-[28px]">
+              <span class="text-3xl mb-2">👕</span>
+              <p class="text-xs sm:text-sm font-bold text-textoOscuro/70">
+                Proyecto Ancho Inferior<br/>
+                <code class="text-[11px] bg-crema px-2 py-0.5 rounded mt-1 inline-block">img/proyecto-4.jpg</code>
+              </p>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       6. FOOTER LILA (#A385F7) CON ESTRELLA SOBRESALIENTE Y LOGO CENTRAL
+       ===================================================================== -->
+  <footer class="relative z-20 bg-lilaFooter text-textoOscuro pt-10 sm:pt-12 pb-8 px-5 sm:px-10 mt-8">
+    
+    <!-- GRAN SILUETA DE ESTRELLA LILA SOBRESALIENDO HACIA ARRIBA EN EL CENTRO -->
+    <div class="pointer-events-none absolute left-1/2 -top-[68px] sm:-top-[84px] -translate-x-1/2 w-[170px] h-[170px] sm:w-[210px] sm:h-[210px] z-0" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <path d="M100 10C106 10 119 52 124 56C129 60 175 63 177 69C179 75 144 104 142 110C140 116 153 160 148 164C143 168 106 144 100 144C94 144 57 168 52 164C47 160 60 116 58 110C56 104 21 75 23 69C25 63 71 60 76 56C81 52 94 10 100 10Z" fill="#A385F7" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-8 md:gap-4">
+      
+      <!-- COLUMNA IZQUIERDA: PÁGINAS -->
+      <div class="text-center md:text-left order-2 md:order-1">
+        <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-textoOscuro mb-2">
+          PÁGINAS
+        </h3>
+        <ul class="space-y-1 text-sm sm:text-[15px] font-bold text-textoOscuro">
+          <li>
+            <a href="#nosotros" class="hover:text-white transition-colors">
+              Nosotros
+            </a>
+          </li>
+          <li>
+            <a href="servicios.html" class="hover:text-white transition-colors">
+              Servicios
+            </a>
+          </li>
+          <li>
+            <a href="proyectos.html" class="hover:text-white transition-colors">
+              Proyectos
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- COLUMNA CENTRAL: LOGO PLOCKING / PLOOKING SOBRE LA ESTRELLA -->
+      <div class="flex flex-col items-center justify-center order-1 md:order-2 -mt-6 sm:-mt-8">
+        <a href="index.html" class="group focus:outline-none" title="Volver arriba">
+          <img 
+            src="img/logo-footer.png" 
+            alt="Logo Plocking Estudio Creativo" 
+            class="w-40 sm:w-48 h-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            onerror="this.style.display='none'; document.getElementById('logo-footer-temporal').style.display='flex';"
+          />
+
+          <!-- Respaldo SVG fiel a la tercera imagen mientras subes img/logo-footer.png -->
+          <div id="logo-footer-temporal" style="display: none;" class="relative flex items-center justify-center w-44 sm:w-52 h-24 select-none">
+            <svg viewBox="0 0 220 120" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+              <!-- Estrella frambuesa inclinada -->
+              <path d="M112 8L127 42L164 46L136 71L144 108L112 89L80 108L88 71L60 46L97 42L112 8Z" fill="#C92A4E" stroke="#C92A4E" stroke-width="6" stroke-linejoin="round" transform="rotate(-8 112 58)"/>
+              <!-- Texto PLOCKING celeste con borde vino -->
+              <text x="110" y="72" text-anchor="middle" font-family="'Titan One', sans-serif" font-size="31" fill="#BCE3F7" stroke="#C92A4E" stroke-width="5" paint-order="stroke" letter-spacing="1">
+                PLOCKING
+              </text>
+            </svg>
+          </div>
+        </a>
+      </div>
+
+      <!-- COLUMNA DERECHA: CONTACTO (WHATSAPP Y CORREO) -->
+      <div class="text-center md:text-left md:justify-self-end order-3">
+        <h3 class="font-display text-xl sm:text-2xl uppercase tracking-wide text-textoOscuro mb-2.5">
+          CONTACTO
+        </h3>
+        <ul class="space-y-2 text-xs sm:text-sm font-extrabold text-textoOscuro">
+          <!-- Enlace WhatsApp -->
+          <li>
+            <a 
+              href="https://wa.me/573203696540?text=¡Hola%20Plooking!%20Quiero%20más%20información%20sobre%20sus%20servicios." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <!-- Ícono WhatsApp blanco -->
+              <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.332 4.988L2 22l5.188-1.361a9.923 9.923 0 0 0 4.843 1.25h.004c5.515 0 9.969-4.453 9.969-9.969A9.913 9.913 0 0 0 19.08 4.92 9.908 9.908 0 0 0 12.031 2zm5.816 14.277c-.246.693-1.434 1.326-1.992 1.408-.512.076-1.162.107-1.875-.119-.434-.139-.99-.324-1.703-.633-2.996-1.293-4.953-4.312-5.102-4.512-.15-.199-1.219-1.621-1.219-3.092 0-1.471.771-2.193 1.045-2.492.273-.299.598-.373.797-.373.199 0 .398.002.572.01.184.008.43-.07.672.512.248.598.846 2.068.92 2.217.074.15.125.324.025.523-.1.199-.15.324-.299.498-.15.174-.314.389-.449.523-.15.148-.306.31-.131.609.174.299.773 1.275 1.66 2.066 1.141 1.018 2.102 1.334 2.401 1.482.299.15.473.125.648-.074.174-.199.746-.871.945-1.17.199-.299.398-.249.672-.148.273.1 1.742.822 2.041.971.299.15.498.225.572.348.074.125.074.723-.172 1.416z"/>
+              </svg>
+              <span>3203696540</span>
+            </a>
+          </li>
+
+          <!-- Enlace Correo Electrónico -->
+          <li>
+            <a 
+              href="mailto:plocking@gmail.com?subject=Cotización%20Plooking" 
+              class="inline-flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <!-- Ícono Sobre blanco -->
+              <svg class="w-4 h-4 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+              <span>PLOCKING@GMAIL.COM</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
